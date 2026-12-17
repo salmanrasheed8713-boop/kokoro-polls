@@ -8,7 +8,7 @@ const DATA = {
     copied: "Result copied — paste it anywhere to share!",
     retake: "Retake quiz",
     yourResult: "Your result",
-    pollThanks: "Thanks for voting!",
+    pollThanks: "Thanks for voting!", tvQ:"✏️ Question", tvR:"📊 Results", tvD:"🔮 Diagnosis", diagTitle:"Your answer diagnosis", diagText:"Based on your quiz type, fans like you usually pick this genre. Take the personality quiz above to sharpen the prediction.", tendency:"Personality tendency of voters",
     pollNote: "Sample results shown for design preview. Connect a real vote counter before launch.",
     questions: [
       { q: "Pick a perfect weekend.", options: [
@@ -61,7 +61,7 @@ const DATA = {
     copied: "結果をコピーしました。好きな場所に貼ってシェアできます！",
     retake: "もう一度診断する",
     yourResult: "あなたの結果",
-    pollThanks: "投票ありがとうございます！",
+    pollThanks: "投票ありがとうございます！", tvQ:"✏️ アンケート質問", tvR:"📊 集計結果", tvD:"🔮 回答診断", diagTitle:"あなたの回答診断", diagText:"あなたの診断タイプから、似たファンが選びやすいジャンルを予測しました。上の性格診断を受けると予測がもっと正確になります。", tendency:"投票者の性格傾向",
     pollNote: "表示中の結果はデザイン確認用のサンプルです。公開前に実際の投票カウンターを接続してください。",
     questions: [
       { q: "理想の週末は？", options: [
@@ -174,37 +174,58 @@ if (quizBox) {
   renderQuestion();
 }
 
-/* ---------- Poll ---------- */
+/* ---------- Poll: Question / Results / Diagnosis ---------- */
 const pollBox = document.getElementById("poll");
 if (pollBox) {
   const storageKey = "kokoropolls-vote-" + lang;
-  const voted = localStorage.getItem(storageKey);
+  let view = "q";
+  let myVote = localStorage.getItem(storageKey);
+  myVote = myVote === null ? null : Number(myVote);
 
-  function renderPoll(myVote) {
+  function tabs() {
+    return `<div class="three-view">
+      <button class="tv-q ${view==="q"?"active":""}" data-v="q">${t.tvQ}</button>
+      <button class="tv-r ${view==="r"?"active":""}" data-v="r">${t.tvR}</button>
+      <button class="tv-d ${view==="d"?"active":""}" data-v="d">${t.tvD}</button>
+    </div>`;
+  }
+  function resultsHTML() {
     const counts = t.poll.seed.slice();
     if (myVote !== null) counts[myVote]++;
-    const total = counts.reduce((a, b) => a + b, 0);
-    pollBox.innerHTML = `
-      <p class="question">${t.poll.question}</p>
-      ${myVote === null
-        ? `<div class="options">${t.poll.choices.map((c, i) =>
-            `<button class="option" data-i="${i}">${c}</button>`).join("")}</div>`
-        : `<p><strong>${t.pollThanks}</strong></p>` +
-          counts.map((n, i) => {
-            const pct = Math.round((n / total) * 100);
-            return `<div class="poll-bar">
-              <div class="row"><span>${t.poll.choices[i]}${i === myVote ? " ✓" : ""}</span><span>${pct}%</span></div>
-              <div class="track"><div class="fill" style="width:${pct}%"></div></div>
-            </div>`;
-          }).join("") +
-          `<p class="note">${t.pollNote}</p>`}`;
-    pollBox.querySelectorAll(".option").forEach(btn => {
-      btn.addEventListener("click", () => {
-        localStorage.setItem(storageKey, btn.dataset.i);
-        renderPoll(Number(btn.dataset.i));
-      });
-    });
+    const total = counts.reduce((a,b)=>a+b,0);
+    return counts.map((n,i)=>{
+      const pct=Math.round(n/total*100);
+      return `<div class="poll-bar"><div class="row"><span>${i+1}. ${t.poll.choices[i]}${i===myVote?" ✓":""}</span><span>${pct}%</span></div>
+      <div class="track"><div class="fill" style="width:${pct}%"></div></div></div>`;
+    }).join("") + `<p class="note">${t.pollNote}</p>`;
   }
-
-  renderPoll(voted === null ? null : Number(voted));
+  function diagnosisHTML() {
+    const axes = lang==="ja"
+      ? [["内向的","外向的",62],["安定志向","冒険的",58],["単独的","協力的",55],["繊細","図太い",47]]
+      : [["Introvert","Extravert",62],["Stable","Adventurous",58],["Independent","Cooperative",55],["Sensitive","Bold",47]];
+    const top = t.poll.choices[t.poll.seed.indexOf(Math.max(...t.poll.seed))];
+    return `<p class="question">${t.diagTitle}: ${top}</p><p>${t.diagText}</p>
+      <h3>${t.tendency}</h3>` + axes.map(([l,r,v])=>
+      `<div class="axis"><div class="row"><span>${l}</span><span>${r}</span></div>
+       <div class="track"><span class="dot" style="left:${v}%"></span></div></div>`).join("");
+  }
+  function render() {
+    let body = "";
+    if (view==="q") {
+      body = `<p class="question">${t.poll.question}</p>` + (myVote===null
+        ? `<div class="options">${t.poll.choices.map((c,i)=>`<button class="option" data-i="${i}">${c}</button>`).join("")}</div>`
+        : `<p><strong>${t.pollThanks}</strong></p>` + resultsHTML());
+    } else if (view==="r") body = `<p class="question">${t.poll.question}</p>` + resultsHTML();
+    else body = diagnosisHTML();
+    pollBox.innerHTML = tabs() + body;
+    pollBox.querySelectorAll(".three-view button").forEach(b=>
+      b.addEventListener("click",()=>{view=b.dataset.v;render();}));
+    pollBox.querySelectorAll(".option").forEach(btn=>
+      btn.addEventListener("click",()=>{
+        myVote=Number(btn.dataset.i);
+        localStorage.setItem(storageKey,myVote);
+        view="r"; render();
+      }));
+  }
+  render();
 }
