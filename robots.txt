@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kokoro-polls-uiux-desinger.vercel.app/sitemap.xml

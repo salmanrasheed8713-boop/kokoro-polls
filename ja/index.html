@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KokoroPolls｜アニメ性格診断・楽しいアンケート</title>
+<meta name="description" content="1分でできるアニメ・マンガ・ライフスタイルの性格診断とアンケート。好きなジャンルからあなたの性格がわかります。日本語・英語対応。">
+<link rel="canonical" href="https://kokoro-polls-uiux-desinger.vercel.app/ja/">
+<link rel="alternate" hreflang="en" href="https://kokoro-polls-uiux-desinger.vercel.app/en/">
+<link rel="alternate" hreflang="ja" href="https://kokoro-polls-uiux-desinger.vercel.app/ja/">
+<link rel="alternate" hreflang="x-default" href="https://kokoro-polls-uiux-desinger.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KokoroPolls｜アニメ性格診断・楽しいアンケート">
+<meta property="og:description" content="好きなアニメのジャンルで性格がわかる！1分でできる性格診断。">
+<meta property="og:url" content="https://kokoro-polls-uiux-desinger.vercel.app/ja/">
+<meta property="og:image" content="https://kokoro-polls-uiux-desinger.vercel.app/assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"KokoroPolls","url":"https://kokoro-polls-uiux-desinger.vercel.app/ja/","inLanguage":"ja"}
+</script>
+<!-- Google Analytics / Search Console: 認証タグとGA4タグをここに貼ってください -->
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/ja/">Kokoro<span>Polls</span></a>
+    <nav>
+      <a href="#quiz-section">性格診断</a>
+      <a href="#poll-section">アンケート</a>
+      <a href="#categories">カテゴリー</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <div class="lang" aria-label="言語">
+      <a href="/en/">EN</a>
+      <a href="/ja/" class="active">日本語</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>好きなアニメのジャンルで<br><em>性格</em>がわかる！</h1>
+    <p>アニメ・マンガ・ゲーム・日常をテーマにした、1分でできる性格診断とアンケート。答えて自分のタイプを知り、友達と比べましょう。</p>
+    <a class="btn" href="#quiz-section">診断をはじめる</a>
+    <div class="hero-art" aria-hidden="true"><span>🚀</span><span>💗</span><span>🔍</span><span>🍵</span><span>🌌</span></div>
+  </div>
+
+  <section id="quiz-section">
+    <h2>アニメジャンル性格診断</h2>
+    <p class="sub">質問は5つだけ。登録不要、約1分で結果が出ます。</p>
+    <div class="panel" id="quiz"></div>
+  </section>
+
+  <section id="poll-section">
+    <h2>今日のアンケート</h2>
+    <p class="sub">投票すると、みんなの回答が見られます。</p>
+    <div class="panel" id="poll"></div>
+  </section>
+
+  <section id="categories">
+    <h2>カテゴリー</h2>
+    <p class="sub">新しい診断とアンケートを毎週追加します。</p>
+    <div class="grid">
+      <article class="card">
+        <div class="thumb t1">🎭</div>
+        <span class="tag">性格診断</span>
+        <h3>好きなアニメのジャンルでわかる性格診断</h3>
+        <p>アクション、恋愛、ミステリー、日常系、SF…お気に入りのジャンルから強みと人との関わり方がわかります。</p>
+      </article>
+      <article class="card soon">
+        <div class="thumb t2">🗺️</div>
+        <span class="tag">近日公開</span>
+        <h3>あなたが生き残れるアニメの世界は？</h3>
+        <p>ファンタジーの王国、宇宙ステーション、静かな学園の街…あなたに合う世界を見つけましょう。</p>
+      </article>
+      <article class="card soon">
+        <div class="thumb t3">🍜</div>
+        <span class="tag">近日公開</span>
+        <h3>好きな食べ物でわかる性格診断</h3>
+        <p>ラーメン、カレー、寿司、スイーツ。ほっとする一品があなたの性格を映し出します。</p>
+      </article>
+      <article class="card soon">
+        <div class="thumb t4">🎮</div>
+        <span class="tag">近日公開</span>
+        <h3>あなたはどんなゲーマー？</h3>
+        <p>スピードラン派、探索派、戦略派、コレクター派。本当のプレイスタイルを診断します。</p>
+      </article>
+      <article class="card soon">
+        <div class="thumb t5">📚</div>
+        <span class="tag">近日公開</span>
+        <h3>マンガの読み方でわかる性格</h3>
+        <p>毎週の連載派？単行本一気読み派？読み方には生き方が表れます。</p>
+      </article>
+      <article class="card soon">
+        <div class="thumb t6">🌸</div>
+        <span class="tag">近日公開</span>
+        <h3>理想の週末 in Japan</h3>
+        <p>完璧な一日を選ぶと、あなたに合う日本の街とライフスタイルがわかります。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>よくある質問</h2>
+    <p class="sub">KokoroPollsの診断とアンケートについて。</p>
+    <details>
+      <summary>この性格診断は当たりますか？</summary>
+      <p>医療的・心理学的な診断ではなく、楽しみながら自分を振り返るためのテストです。固定されたラベルではなく、自分の習慣を考えるきっかけとして受け取ってください。</p>
+    </details>
+    <details>
+      <summary>KokoroPollsは無料ですか？</summary>
+      <p>はい。すべての診断とアンケートは無料で、登録も不要です。</p>
+    </details>
+    <details>
+      <summary>英語でも診断できますか？</summary>
+      <p>はい。ページ上部のEN | 日本語スイッチャーで切り替えられます。すべての診断が日本語と英語の両方で書かれています。</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 KokoroPolls. オリジナルのエンタメ診断サイトです。</span>
+    <nav>
+      <a href="#faq">運営者情報</a>
+      <a href="#faq">プライバシー</a>
+      <a href="#faq">お問い合わせ</a>
+    </nav>
+  </div>
+</footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

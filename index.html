@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KokoroPolls — Anime Personality Quizzes / アニメ性格診断</title>
+<meta name="description" content="1-minute anime personality quizzes and fun polls in English and Japanese. 1分でできるアニメ性格診断とアンケート。">
+<link rel="canonical" href="https://kokoro-polls-uiux-desinger.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://kokoro-polls-uiux-desinger.vercel.app/en/">
+<link rel="alternate" hreflang="ja" href="https://kokoro-polls-uiux-desinger.vercel.app/ja/">
+<link rel="alternate" hreflang="x-default" href="https://kokoro-polls-uiux-desinger.vercel.app/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<main class="chooser">
+  <div class="panel">
+    <h1>Kokoro<span style="color:#e84a6f">Polls</span></h1>
+    <p>Anime personality quizzes &amp; fun polls<br>アニメ性格診断・アンケート</p>
+    <p id="suggest" class="note"></p>
+    <div class="actions">
+      <a class="btn" href="/en/" data-lang="en">English</a>
+      <a class="btn secondary" href="/ja/" data-lang="ja">日本語</a>
+    </div>
+  </div>
+</main>
+<script>
+  // Remember the visitor's language choice; suggest based on browser language.
+  // No forced redirect by country/IP (that hurts SEO and annoys VPN users).
+  const saved = localStorage.getItem("kokoropolls-lang");
+  if (saved === "en" || saved === "ja") {
+    location.replace("/" + saved + "/");
+  } else {
+    const browserJa = (navigator.language || "").toLowerCase().startsWith("ja");
+    document.getElementById("suggest").textContent = browserJa
+      ? "日本語版がおすすめです"
+      : "English version recommended for you";
+  }
+  document.querySelectorAll("[data-lang]").forEach(a =>
+    a.addEventListener("click", () =>
+      localStorage.setItem("kokoropolls-lang", a.dataset.lang)));
+</script>
+</body>
+</html>
